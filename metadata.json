@@ -1,0 +1,8 @@
+
+{
+  "name": "KAVACH V1 Admin Dashboard",
+  "description": "A high-security government admin dashboard for vehicle tracking and monitoring.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
