@@ -146,10 +146,10 @@ const Dashboard: React.FC = () => {
         {/* ================= GRAPHS ================= */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-          {/* Yesterday's Challans by Checkpost — Pie */}
+          {/* Today's Challans by Checkpost — Pie */}
           <div className="rounded-xl border p-5 bg-white dark:bg-surface-dark">
             <div className="flex items-center justify-between mb-1">
-              <h3 className="font-bold">Yesterday's Challans by Checkpost</h3>
+              <h3 className="font-bold">Today's Challans by Checkpost</h3>
               {challanPieDate && (
                 <span className="text-xs text-slate-400">{challanPieDate}</span>
               )}
@@ -171,7 +171,7 @@ const Dashboard: React.FC = () => {
               </div>
             ) : challanPie.length === 0 ? (
               <div className="flex items-center justify-center h-[260px] text-slate-400 text-sm">
-                No challans recorded yesterday
+                No challans recorded today
               </div>
             ) : (
               <ResponsiveContainer width="100%" height={260}>
