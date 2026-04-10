@@ -55,28 +55,48 @@ const Dashboard: React.FC = () => {
   const loadDashboard = async () => {
     setDashLoading(true);
     setDashError('');
-    try {
-      const [today, logs, challanTrend] = await Promise.all([
-        getTodayStats(),
-        getAdminLogs({ today: 'true', page: 1 }),
-        getChallanTrend(7)
-      ]);
 
+    // Run all three independently — one failure won't blank the others
+    const [todayRes, logsRes, trendRes] = await Promise.allSettled([
+      getTodayStats(),
+      getAdminLogs({ today: 'true', page: 1 }),
+      getChallanTrend(7)
+    ]);
+
+    if (todayRes.status === 'fulfilled') {
+      const today = todayRes.value;
       setStats({
         totalScanned: Number(today?.total_vehicles) || 0,
         flagged:      Number(today?.flagged)         || 0,
         cleared:      Number(today?.cleared)         || 0,
         fines:        Number(today?.total_fines)     || 0
       });
-
-      setLatestLogs(logs?.data || []);
-      setTrend(challanTrend || []);
-    } catch (err: any) {
-      console.error('Dashboard load error', err);
-      setDashError(err?.response?.data?.error || err?.message || 'Failed to load dashboard data');
-    } finally {
-      setDashLoading(false);
+    } else {
+      console.error('Today stats failed:', todayRes.reason);
     }
+
+    if (logsRes.status === 'fulfilled') {
+      setLatestLogs(logsRes.value?.data || []);
+    } else {
+      console.error('Logs failed:', logsRes.reason);
+    }
+
+    if (trendRes.status === 'fulfilled') {
+      setTrend(trendRes.value || []);
+    } else {
+      console.error('Trend failed:', trendRes.reason);
+    }
+
+    const anyFailed = [todayRes, logsRes, trendRes].some(r => r.status === 'rejected');
+    if (anyFailed) {
+      const firstErr = [todayRes, logsRes, trendRes]
+        .filter((r): r is PromiseRejectedResult => r.status === 'rejected')
+        .map(r => r.reason?.response?.data?.error || r.reason?.message)
+        .find(Boolean);
+      setDashError(firstErr || 'Some dashboard data failed to load');
+    }
+
+    setDashLoading(false);
   };
 
   const loadChallanPie = async () => {
