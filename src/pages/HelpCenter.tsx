@@ -3,7 +3,7 @@ import AdminLayout from '../components/AdminLayout';
 
 const HelpCenter: React.FC = () => (
   <AdminLayout>
-    <div className="max-w-2xl mx-auto py-12 px-6">
+    <div className="max-w-2xl mx-auto py-8 md:py-12 px-4 md:px-6">
       <h1 className="text-3xl font-black mb-2">Help Center</h1>
       <p className="text-slate-400 mb-8">Contact KAVACH technical support for assistance.</p>
 
@@ -23,7 +23,7 @@ const HelpCenter: React.FC = () => (
             <p className="text-xs text-slate-400 uppercase tracking-wider mb-0.5">Email</p>
             <a
               href="mailto:contact@claratechitsolutions.com"
-              className="font-semibold text-lg hover:text-primary transition-colors"
+              className="font-semibold text-base sm:text-lg hover:text-primary transition-colors break-all"
             >
               contact@claratechitsolutions.com
             </a>

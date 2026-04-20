@@ -123,16 +123,16 @@ const Reports: React.FC = () => {
   return (
     <AdminLayout>
       <div className="bg-background-light dark:bg-background-dark min-h-screen text-white">
-        <main className="px-6 lg:px-20 py-8 max-w-[1400px] mx-auto">
+        <main className="px-4 md:px-6 lg:px-20 py-6 md:py-8 max-w-[1400px] mx-auto">
 
           {/* FILTERS */}
           <div className="bg-[#192233] p-5 rounded-xl border border-[#324467] mb-6">
-            <div className="flex flex-wrap gap-4 items-end">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 sm:items-end">
               <div className="flex flex-col gap-1">
                 <label className="text-xs text-[#92a4c9]">From Date</label>
                 <input
                   type="date"
-                  className="bg-[#111722] border border-[#324467] text-white rounded-lg p-2.5"
+                  className="bg-[#111722] border border-[#324467] text-white rounded-lg p-2.5 w-full sm:w-auto"
                   value={startDate}
                   max={endDate}
                   onChange={e => setStartDate(e.target.value)}
@@ -142,7 +142,7 @@ const Reports: React.FC = () => {
                 <label className="text-xs text-[#92a4c9]">To Date</label>
                 <input
                   type="date"
-                  className="bg-[#111722] border border-[#324467] text-white rounded-lg p-2.5"
+                  className="bg-[#111722] border border-[#324467] text-white rounded-lg p-2.5 w-full sm:w-auto"
                   value={endDate}
                   min={startDate}
                   max={todayISO()}
@@ -152,14 +152,14 @@ const Reports: React.FC = () => {
               <button
                 onClick={exportCSV}
                 disabled={loading}
-                className="px-6 py-2.5 bg-primary hover:bg-blue-600 rounded-lg font-bold disabled:opacity-50"
+                className="px-6 py-2.5 bg-primary hover:bg-blue-600 rounded-lg font-bold disabled:opacity-50 w-full sm:w-auto"
               >
                 {loading ? 'Loading…' : 'Export as CSV'}
               </button>
               <button
                 onClick={fetchData}
                 disabled={loading}
-                className="px-6 py-2.5 border border-[#324467] hover:bg-[#232f48] rounded-lg font-bold disabled:opacity-50"
+                className="px-6 py-2.5 border border-[#324467] hover:bg-[#232f48] rounded-lg font-bold disabled:opacity-50 w-full sm:w-auto"
               >
                 Refresh
               </button>

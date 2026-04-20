@@ -38,7 +38,8 @@ const SystemSettings: React.FC = () => {
             <section className="flex flex-col gap-4">
               <h2 className="text-xl font-bold">Checkpost Overview</h2>
               <div className="bg-white dark:bg-[#1a2430] border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
-                <table className="w-full text-sm">
+                <div className="w-full overflow-x-auto">
+                <table className="w-full text-sm whitespace-nowrap min-w-[500px]">
                   <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 uppercase text-xs">
                     <tr>
                       <th className="px-6 py-4 text-left">Checkpost ID</th>
@@ -74,6 +75,7 @@ const SystemSettings: React.FC = () => {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </div>
               <p className="text-xs text-slate-500">Active = log recorded in last 24 hours.</p>
             </section>
@@ -81,16 +83,16 @@ const SystemSettings: React.FC = () => {
             {/* SECURITY */}
             <section className="flex flex-col gap-4">
               <h2 className="text-xl font-bold">Security Configuration</h2>
-              <div className="bg-white dark:bg-[#1a2430] border border-slate-200 dark:border-slate-700 rounded-xl p-6 flex flex-col gap-4">
-                <div className="flex items-center justify-between">
+              <div className="bg-white dark:bg-[#1a2430] border border-slate-200 dark:border-slate-700 rounded-xl p-4 md:p-6 flex flex-col gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                   <span className="text-sm font-medium">JWT Session Expiry</span>
                   <span className="text-sm font-mono text-slate-500">Admin: 24h / Checkpost: 12h</span>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                   <span className="text-sm font-medium">Encryption</span>
                   <span className="text-sm font-mono text-slate-500">AES-256 (At Rest)</span>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                   <span className="text-sm font-medium">Role-Based Access</span>
                   <span className="text-sm font-mono text-slate-500">Enabled</span>
                 </div>

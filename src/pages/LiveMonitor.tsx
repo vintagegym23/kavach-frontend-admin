@@ -31,19 +31,17 @@ const LiveMonitor: React.FC = () => {
 
   return (
     <AdminLayout>
-    <div className="bg-background-light dark:bg-background-dark text-white h-screen flex flex-col">
-      
-
-      <main className="flex flex-1 overflow-hidden">
+    <div className="bg-background-light dark:bg-background-dark text-white flex flex-col">
+      <main className="flex flex-col lg:flex-row lg:min-h-[calc(100vh-4rem)]">
         {/* MAIN */}
-        <div className="flex-1 p-6 overflow-y-auto">
+        <div className="flex-1 p-4 md:p-6">
           <div className="flex justify-between mb-4">
             <h2 className="text-xl font-bold">Checkpost Live Status</h2>
             <span className="text-emerald-400 text-sm font-bold">SYSTEM ONLINE</span>
           </div>
 
-          <div className="bg-[#151c2b] rounded-xl border border-slate-800 overflow-hidden mb-6">
-            <table className="w-full text-sm">
+          <div className="bg-[#151c2b] rounded-xl border border-slate-800 overflow-x-auto mb-6">
+            <table className="w-full text-sm whitespace-nowrap min-w-[400px]">
               <thead className="bg-slate-800 text-slate-400 uppercase text-xs">
                 <tr>
                   <th className="px-6 py-3 text-left">Checkpost ID</th>
@@ -75,8 +73,8 @@ const LiveMonitor: React.FC = () => {
 
           {/* RECENT LOGS */}
           <h3 className="text-lg font-bold mb-2">Recent ANPR Logs</h3>
-          <div className="bg-[#151c2b] rounded-xl border border-slate-800 overflow-hidden">
-            <table className="w-full text-sm">
+          <div className="bg-[#151c2b] rounded-xl border border-slate-800 overflow-x-auto">
+            <table className="w-full text-sm whitespace-nowrap min-w-[400px]">
               <thead className="bg-slate-800 text-slate-400 uppercase text-xs">
                 <tr>
                   <th className="px-6 py-3">Time</th>
@@ -112,7 +110,7 @@ const LiveMonitor: React.FC = () => {
         </div>
 
         {/* SIDE PANEL (STATIC INCIDENT FEED – v2 real-time) */}
-        <aside className="w-80 bg-[#151c2b] border-l border-slate-800 p-4 hidden lg:block">
+        <aside className="w-full lg:w-80 bg-[#151c2b] border-t lg:border-t-0 lg:border-l border-slate-800 p-4">
           <h3 className="font-bold text-lg mb-4 text-red-400">Incident Feed</h3>
           <div className="bg-red-900/20 border-l-4 border-red-500 p-4 rounded">
             <p className="font-bold text-sm">Flagged Vehicle</p>

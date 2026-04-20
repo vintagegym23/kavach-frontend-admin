@@ -2,8 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { getTicketCount } from '../../services/api';
+import kavachLogo from '../../images/kamareddy police logo.png';
 
-const AdminNavbar: React.FC = () => {
+interface AdminNavbarProps {
+  onMenuClick?: () => void;
+}
+
+const AdminNavbar: React.FC<AdminNavbarProps> = ({ onMenuClick }) => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [activeTickets, setActiveTickets] = useState(0);
@@ -17,15 +22,30 @@ const AdminNavbar: React.FC = () => {
   }, []);
 
   return (
-    <header className="h-16 w-full flex items-center justify-between px-6 bg-[#0e1524] border-b border-slate-800">
+    <header className="h-16 w-full relative flex items-center justify-between px-4 lg:px-6 bg-[#0e1524] border-b border-slate-800">
       {/* Left */}
-      <div className="hidden md:flex items-center gap-4 text-sm text-slate-400">
-        <span
-          onClick={() => navigate('/admin/help')}
-          className="hover:text-white cursor-pointer transition-colors"
+      <div className="flex items-center gap-4 text-sm text-slate-400">
+        <button
+          onClick={onMenuClick}
+          className="lg:hidden hover:text-white transition-colors shrink-0"
+          aria-label="Open sidebar"
         >
-          Help Center
-        </span>
+          <span className="material-symbols-outlined">menu</span>
+        </button>
+        <div className="hidden md:flex items-center gap-4">
+          <span
+            onClick={() => navigate('/admin/help')}
+            className="hover:text-white cursor-pointer transition-colors"
+          >
+            Help Center
+          </span>
+        </div>
+      </div>
+
+      {/* Mobile centre — logo + name */}
+      <div className="flex lg:hidden items-center gap-2 absolute left-1/2 -translate-x-1/2">
+        <img src={kavachLogo} alt="Kavach" className="h-8 w-8 object-contain rounded-full" />
+        <span className="text-white font-black text-base tracking-wide">KAVACH</span>
       </div>
 
       {/* Right */}
